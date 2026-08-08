@@ -1,0 +1,27 @@
+body{
+    font-family: 'ZCOOL KuaiLe', sans-serif;
+    color: white;
+    background-color: black;
+}
+
+h1{
+    font-size: clamp(2rem, 5vw, 4rem);
+    text-align: center;
+}
+
+p{
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    text-align: center;
+    margin-top: 50px;
+}
+
+#footnote{
+    color: grey;
+    font-family: 'ZCOOL KuaiLe', sans-serif;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    position: fixed;
+    bottom: 15px;
+    right: 25px;
+
+}
+

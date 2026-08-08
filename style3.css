@@ -1,0 +1,276 @@
+/* ===========================
+   GENERAL
+=========================== */
+
+html, body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: 'ZCOOL KuaiLe', sans-serif;
+    overflow: hidden;
+}
+
+button,
+input,
+textarea,
+select,
+optgroup,
+option {
+    font-family: 'ZCOOL KuaiLe', sans-serif;
+}
+
+/* ===========================
+   PAGE TITLE
+=========================== */
+
+#pageTitle {
+    text-align: center;
+    margin-top: 40px;
+    font-size: clamp(2rem, 5vw, 4rem);
+}
+
+/* ===========================
+   SLIDER AREA
+=========================== */
+
+.slider {
+    position: relative;
+    width: 80%;
+    height: 420px;
+    margin: 50px auto;
+    overflow: hidden;
+}
+
+/* ===========================
+   INFORMATION CARDS
+=========================== */
+
+.card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    border: 3px solid white;
+    border-radius: 0px;
+
+    padding: 40px;
+    box-sizing: border-box;
+
+    background: black;
+
+    transition:
+        transform .6s ease,
+        opacity .6s ease;
+
+    opacity: .5;
+}
+
+.card.active {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.card.right {
+    transform: translateX(120%);
+}
+
+.card.left {
+    transform: translateX(-120%);
+}
+
+/* ===========================
+   CARD TEXT
+=========================== */
+
+.card h2 {
+    margin-top: 0;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.card p {
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+    line-height: 1.6;
+}
+
+/* ===========================
+   PROGRESS TRACK
+=========================== */
+
+.track {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    margin-top: 35px;
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+    border: 2px solid white;
+
+    transition: .4s;
+}
+
+.dot.active {
+    background: white;
+}
+
+.line {
+    width: 60px;
+    height: 2px;
+
+    background: white;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.controls {
+    position: absolute;
+    bottom: 40px;
+
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+
+    padding: 0 80px;
+
+    box-sizing: border-box;
+}
+
+button {
+    width: 170px;
+    height: 55px;
+
+    background: black;
+    color: white;
+
+    border: 2px solid white;
+    border-radius: 0;
+
+    font-size: clamp(1rem, 2vw, 1.2rem);
+
+    cursor: pointer;
+
+    transition:
+        background .3s,
+        color .3s,
+        transform .2s;
+}
+
+button:hover {
+    background: white;
+    color: black;
+
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+#footnote {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    bottom: 15px;
+    color: grey;
+    opacity: 1;
+    z-index: 10;
+    animation: pulse 2s infinite;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Hidden until the transition starts */
+#transition {
+    position: fixed;
+    inset: 0;
+    background: black;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity .5s ease;
+}
+
+/* Show the overlay */
+#transition.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* White outline (Sun) */
+#sun {
+    width: 180px;
+    height: 180px;
+
+    border: 4px solid white;
+    border-radius: 50%;
+
+    position: absolute;
+}
+
+/* Black circle (Moon) */
+#moon {
+    width: 180px;
+    height: 180px;
+
+    background: black;
+    border-radius: 50%;
+
+    position: absolute;
+
+    transform: translateY(260px);
+}
+
+/* Animation */
+#transition.active #moon {
+    animation: eclipse 2.5s ease forwards;
+}
+
+@keyframes eclipse {
+    0% {
+        transform: translateY(260px);
+    } 
+   
+    100% {
+        transform: translateY(0);
+    }
+}
+
+#sun {
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+    border: 4px solid white;
+    background:white;
+
+    box-shadow:
+        0 0 10px white,
+        0 0 30px white,
+        0 0 60px white;
+}

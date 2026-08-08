@@ -1,0 +1,539 @@
+/* =================================
+   GENERAL
+================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    background: black;
+    color: white;
+
+    font-family: 'ZCOOL KuaiLe', sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =================================
+   PAGE HEADER
+================================= */
+
+.page-header {
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 40px;
+
+    box-sizing: border-box;
+}
+
+
+.page-header h1 {
+    margin: 0;
+
+    font-size: clamp(
+        3rem,
+        8vw,
+        7rem
+    );
+}
+
+
+.page-header p {
+    margin-top: 20px;
+
+    font-size: clamp(
+        1.1rem,
+        2vw,
+        1.8rem
+    );
+
+    opacity: 0.7;
+}
+
+
+/* =================================
+   TIMELINE
+================================= */
+
+.timeline {
+
+    position: fixed;
+
+    left: clamp(
+        20px,
+        5vw,
+        80px
+    );
+
+    top: 10vh;
+
+    width: 140px;
+
+    height: 80vh;
+
+    z-index: 10;
+}
+
+
+/* =================================
+   TIMELINE LINE
+================================= */
+
+.timeline-line {
+
+    position: absolute;
+
+    left: 7px;
+
+    top: 0;
+
+    width: 2px;
+
+    height: 100%;
+
+    background: white;
+
+    opacity: 0.35;
+}
+
+
+/* =================================
+   MOVING CIRCLE
+================================= */
+
+.timeline-progress {
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    width: 16px;
+
+    height: 16px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 10px white,
+        0 0 20px white;
+
+    transform: translateY(0);
+
+    transition:
+        transform 0.15s ease-out;
+
+    z-index: 3;
+}
+
+
+/* =================================
+   TIMELINE POINTS
+================================= */
+
+.timeline-point {
+
+    position: absolute;
+
+    left: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    font-size: clamp(
+        0.9rem,
+        1.5vw,
+        1.3rem
+    );
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* Timeline circles */
+
+.timeline-point::before {
+
+    content: "";
+
+    width: 12px;
+
+    height: 12px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    border: 2px solid white;
+
+    background: black;
+}
+
+
+/* =================================
+   TIMELINE POSITIONS
+================================= */
+
+.point-1800 {
+    top: 0%;
+}
+
+.point-1868 {
+    top: 14.28%;
+}
+
+.point-1919 {
+    top: 28.56%;
+}
+
+.point-1947 {
+    top: 42.84%;
+}
+
+.point-1991 {
+    top: 57.12%;
+}
+
+.point-2017 {
+    top: 71.40%;
+}
+
+.point-2024 {
+    top: 85.68%;
+}
+
+.point-2026 {
+    top: 100%;
+}
+
+
+/* =================================
+   CURRENT YEAR
+================================= */
+
+#currentYear {
+
+    position: fixed;
+
+    top: 30px;
+
+    right: 40px;
+
+    font-size: clamp(
+        1rem,
+        2vw,
+        1.5rem
+    );
+
+    opacity: 0.7;
+
+    z-index: 20;
+
+    transition:
+        opacity 0.3s ease;
+}
+
+
+/* =================================
+   HISTORY
+================================= */
+
+.history {
+
+    width: min(
+        850px,
+        65vw
+    );
+
+    margin-left: 25vw;
+
+    padding-bottom: 20vh;
+}
+
+
+/* =================================
+   HISTORY SECTIONS
+================================= */
+
+.history-section {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    box-sizing: border-box;
+
+    padding:
+        100px
+        0;
+}
+
+
+/* =================================
+   CONTENT
+================================= */
+
+.history-content {
+
+    opacity: 0;
+
+    transform:
+        translateY(60px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+
+/* Active section */
+
+.history-section.visible
+.history-content {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =================================
+   SECTION NUMBER
+================================= */
+
+.section-number {
+
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-size: 1rem;
+
+    opacity: 0.4;
+}
+
+
+/* =================================
+   HEADINGS
+================================= */
+
+.history-content h2 {
+
+    margin: 0;
+
+    font-size: clamp(
+        4rem,
+        10vw,
+        8rem
+    );
+
+    line-height: 1;
+}
+
+
+.history-content h3 {
+
+    margin-top: 15px;
+
+    margin-bottom: 30px;
+
+    font-size: clamp(
+        1.5rem,
+        3vw,
+        2.5rem
+    );
+}
+
+
+/* =================================
+   PARAGRAPHS
+================================= */
+
+.history-content p {
+
+    max-width: 750px;
+
+    font-size: clamp(
+        1rem,
+        1.7vw,
+        1.35rem
+    );
+
+    line-height: 1.8;
+
+    opacity: 0.75;
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 700px) {
+
+    .timeline {
+
+        left: 15px;
+
+        width: 80px;
+
+    }
+
+
+    .timeline-point {
+
+        font-size: 0.8rem;
+
+        gap: 10px;
+    }
+
+
+    .history {
+
+        width: 75vw;
+
+        margin-left: 20vw;
+    }
+
+
+    .history-section {
+
+        padding:
+            80px
+            0;
+    }
+
+
+    #currentYear {
+
+        top: 15px;
+
+        right: 20px;
+    }
+
+}
+
+/* Hidden until the transition starts */
+#transition {
+    position: fixed;
+    inset: 0;
+    background: black;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity .5s ease;
+}
+
+/* Show the overlay */
+#transition.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* White outline (Sun) */
+#sun {
+    width: 180px;
+    height: 180px;
+
+    border: 4px solid white;
+    border-radius: 50%;
+
+    position: absolute;
+}
+
+/* Black circle (Moon) */
+#moon {
+    width: 180px;
+    height: 180px;
+
+    background: black;
+    border-radius: 50%;
+
+    position: absolute;
+
+    transform: translateX(-260px);
+}
+
+/* Animation */
+#transition.active #moon {
+    animation: eclipse 2.5s ease forwards;
+}
+
+@keyframes eclipse {
+    0% {
+        transform: translateX(-260px);
+    } 
+   
+    100% {
+        transform: translateX(0);
+    }
+}
+
+#sun {
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+    border: 4px solid white;
+    background:white;
+
+    box-shadow:
+        0 0 10px white,
+        0 0 30px white,
+        0 0 60px white;
+}
+
+#footnote {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    bottom: 15px;
+    color: grey;
+    opacity: 1;
+    z-index: 10;
+    animation: pulse 2s infinite;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
